@@ -1,0 +1,17 @@
+{
+  "chunk_size": 512,
+  "overlap": 64,
+  "top_k": 10,
+  "hybrid_weight": 0.5,
+  "rerank_top_k": 20,
+  "use_local_llm": true,
+  "llm_model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+  "embedding_model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "reranker_model_name": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "hyde_enabled": false,
+  "expansion_enabled": false,
+  "max_retrieved_chunks": 20,
+  "temperature": 0.7,
+  "max_new_tokens": 128,
+  "collection_name": "rag_docs"
+}

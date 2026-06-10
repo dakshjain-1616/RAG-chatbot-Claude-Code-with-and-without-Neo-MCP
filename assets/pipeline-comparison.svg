@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 595" width="820" height="595" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif">
+  <defs>
+    <marker id="arr-o" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+      <polygon points="0,0 0,7 7,3.5" fill="#F97316"/>
+    </marker>
+    <marker id="arr-p" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+      <polygon points="0,0 0,7 7,3.5" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arr-g" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+      <polygon points="0,0 0,7 7,3.5" fill="#9CA3AF"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="820" height="595" fill="#F8F7FF" rx="14"/>
+
+  <!-- Page title -->
+  <text x="410" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">Retrieval Pipeline — What the Model Built</text>
+  <text x="410" y="52" text-anchor="middle" font-size="11" fill="#6B7280">Neither was given a retrieval architecture. Both independently chose hybrid BM25 + dense + RRF. Then diverged.</text>
+
+  <!-- ═══════════ LEFT PANEL ═══════════ -->
+  <rect x="12" y="60" width="378" height="518" fill="white" rx="12" stroke="#FED7AA" stroke-width="2"/>
+  <!-- Header fill -->
+  <rect x="12" y="60" width="378" height="56" fill="#F97316" rx="12"/>
+  <rect x="12" y="100" width="378" height="16" fill="#F97316"/>
+  <text x="201" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="white">Interactive — claudecode/</text>
+  <text x="201" y="104" text-anchor="middle" font-size="10" fill="#FECACA">3 steps · reranking is opt-in (--rerank flag)</text>
+
+  <!-- Left: Query pill -->
+  <rect x="64" y="130" width="274" height="34" fill="#FFF7ED" rx="17" stroke="#FED7AA" stroke-width="1.5"/>
+  <text x="201" y="149" text-anchor="middle" font-size="11" font-weight="600" fill="#9A3412">User Query</text>
+  <text x="201" y="162" text-anchor="middle" font-size="9" fill="#EA580C">raw question text</text>
+
+  <!-- Arrow -->
+  <line x1="201" y1="165" x2="201" y2="186" stroke="#F97316" stroke-width="1.5" marker-end="url(#arr-o)"/>
+
+  <!-- Step 1 box -->
+  <rect x="42" y="188" width="318" height="46" fill="#FFF7ED" rx="8" stroke="#FDBA74" stroke-width="1.5"/>
+  <circle cx="68" cy="211" r="13" fill="#F97316"/>
+  <text x="68" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="white">1</text>
+  <text x="209" y="207" text-anchor="middle" font-size="12" font-weight="600" fill="#1C1917">Dense Vector Search</text>
+  <text x="209" y="223" text-anchor="middle" font-size="10" fill="#78716C">ChromaDB cosine · all-MiniLM-L6-v2 · 3× top-k</text>
+
+  <line x1="201" y1="234" x2="201" y2="254" stroke="#F97316" stroke-width="1.5" marker-end="url(#arr-o)"/>
+
+  <!-- Step 2 box -->
+  <rect x="42" y="256" width="318" height="46" fill="#FFF7ED" rx="8" stroke="#FDBA74" stroke-width="1.5"/>
+  <circle cx="68" cy="279" r="13" fill="#F97316"/>
+  <text x="68" y="284" text-anchor="middle" font-size="11" font-weight="700" fill="white">2</text>
+  <text x="209" y="275" text-anchor="middle" font-size="12" font-weight="600" fill="#1C1917">BM25 Sparse Search</text>
+  <text x="209" y="291" text-anchor="middle" font-size="10" fill="#78716C">rank_bm25 · lexical matching · 3× top-k</text>
+
+  <line x1="201" y1="302" x2="201" y2="322" stroke="#F97316" stroke-width="1.5" marker-end="url(#arr-o)"/>
+
+  <!-- Step 3 box -->
+  <rect x="42" y="324" width="318" height="46" fill="#FFF7ED" rx="8" stroke="#FDBA74" stroke-width="1.5"/>
+  <circle cx="68" cy="347" r="13" fill="#F97316"/>
+  <text x="68" y="352" text-anchor="middle" font-size="11" font-weight="700" fill="white">3</text>
+  <text x="209" y="343" text-anchor="middle" font-size="12" font-weight="600" fill="#1C1917">RRF Fusion</text>
+  <text x="209" y="359" text-anchor="middle" font-size="10" fill="#78716C">k=60 · weights 0.7 dense + 0.3 sparse</text>
+
+  <!-- Dashed arrow to optional step -->
+  <line x1="201" y1="370" x2="201" y2="392" stroke="#D1D5DB" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-g)"/>
+
+  <!-- Step 4 OPTIONAL box (grayed out, dashed border) -->
+  <rect x="42" y="394" width="318" height="50" fill="#F9FAFB" rx="8" stroke="#D1D5DB" stroke-width="1.5" stroke-dasharray="7,4"/>
+  <circle cx="68" cy="419" r="13" fill="#9CA3AF"/>
+  <text x="68" y="424" text-anchor="middle" font-size="11" font-weight="700" fill="white">4</text>
+  <text x="209" y="413" text-anchor="middle" font-size="12" font-weight="600" fill="#9CA3AF">Cross-encoder Reranking</text>
+  <text x="209" y="429" text-anchor="middle" font-size="10" fill="#9CA3AF">ms-marco-MiniLM-L6-v2 · skipped unless --rerank</text>
+  <!-- "optional" badge -->
+  <rect x="280" y="399" width="66" height="16" fill="#E5E7EB" rx="8"/>
+  <text x="313" y="411" text-anchor="middle" font-size="8" fill="#6B7280" font-weight="600">OPT-IN</text>
+
+  <line x1="201" y1="444" x2="201" y2="466" stroke="#F97316" stroke-width="1.5" marker-end="url(#arr-o)"/>
+
+  <!-- Left Result -->
+  <rect x="55" y="468" width="292" height="40" fill="#FFEDD5" rx="10" stroke="#F97316" stroke-width="2"/>
+  <text x="201" y="490" text-anchor="middle" font-size="12" font-weight="700" fill="#9A3412">Top-K Chunks + Citations</text>
+  <text x="201" y="504" text-anchor="middle" font-size="9" fill="#EA580C">reranking applied only if flag passed</text>
+
+  <!-- ═══════════ VS divider ═══════════ -->
+  <circle cx="410" cy="320" r="22" fill="#1F2937"/>
+  <text x="410" y="326" text-anchor="middle" font-size="11" font-weight="700" fill="white">VS</text>
+
+  <!-- ═══════════ RIGHT PANEL ═══════════ -->
+  <rect x="430" y="60" width="378" height="518" fill="white" rx="12" stroke="#C4B5FD" stroke-width="2"/>
+  <rect x="430" y="60" width="378" height="56" fill="#8B5CF6" rx="12"/>
+  <rect x="430" y="100" width="378" height="16" fill="#8B5CF6"/>
+  <text x="619" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="white">Autonomous — neomcp/</text>
+  <text x="619" y="104" text-anchor="middle" font-size="10" fill="#DDD6FE">5 steps · reranking always on · dedup by content hash</text>
+
+  <!-- Right: Query pill -->
+  <rect x="482" y="130" width="274" height="34" fill="#F5F3FF" rx="17" stroke="#DDD6FE" stroke-width="1.5"/>
+  <text x="619" y="149" text-anchor="middle" font-size="11" font-weight="600" fill="#4C1D95">User Query</text>
+  <text x="619" y="162" text-anchor="middle" font-size="9" fill="#8B5CF6">raw question text</text>
+
+  <line x1="619" y1="165" x2="619" y2="186" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+  <!-- Step 1: Query Expansion -->
+  <rect x="460" y="188" width="318" height="46" fill="#F5F3FF" rx="8" stroke="#C4B5FD" stroke-width="1.5"/>
+  <circle cx="486" cy="211" r="13" fill="#8B5CF6"/>
+  <text x="486" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="white">1</text>
+  <text x="627" y="207" text-anchor="middle" font-size="12" font-weight="600" fill="#1C1917">LLM Query Expansion</text>
+  <text x="627" y="223" text-anchor="middle" font-size="10" fill="#78716C">generates 2 variants + original = 3 queries to search</text>
+
+  <line x1="619" y1="234" x2="619" y2="254" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+  <!-- Step 2: HyDE -->
+  <rect x="460" y="256" width="318" height="46" fill="#F5F3FF" rx="8" stroke="#C4B5FD" stroke-width="1.5"/>
+  <circle cx="486" cy="279" r="13" fill="#8B5CF6"/>
+  <text x="486" y="284" text-anchor="middle" font-size="11" font-weight="700" fill="white">2</text>
+  <text x="627" y="275" text-anchor="middle" font-size="12" font-weight="600" fill="#1C1917">HyDE Transform</text>
+  <text x="627" y="291" text-anchor="middle" font-size="10" fill="#78716C">embed hypothetical answer, not the raw query</text>
+
+  <line x1="619" y1="302" x2="619" y2="322" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+  <!-- Step 3: Hybrid Search x variants -->
+  <rect x="460" y="324" width="318" height="46" fill="#F5F3FF" rx="8" stroke="#C4B5FD" stroke-width="1.5"/>
+  <circle cx="486" cy="347" r="13" fill="#8B5CF6"/>
+  <text x="486" y="352" text-anchor="middle" font-size="11" font-weight="700" fill="white">3</text>
+  <text x="627" y="343" text-anchor="middle" font-size="12" font-weight="600" fill="#1C1917">Hybrid Search × 3 variants + RRF</text>
+  <text x="627" y="359" text-anchor="middle" font-size="10" fill="#78716C">dense + BM25 per variant, merged with k=60 RRF</text>
+
+  <line x1="619" y1="370" x2="619" y2="390" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+  <!-- Step 4: Dedup -->
+  <rect x="460" y="392" width="318" height="46" fill="#F5F3FF" rx="8" stroke="#C4B5FD" stroke-width="1.5"/>
+  <circle cx="486" cy="415" r="13" fill="#8B5CF6"/>
+  <text x="486" y="420" text-anchor="middle" font-size="11" font-weight="700" fill="white">4</text>
+  <text x="627" y="411" text-anchor="middle" font-size="12" font-weight="600" fill="#1C1917">Dedup by Content Hash</text>
+  <text x="627" y="427" text-anchor="middle" font-size="10" fill="#78716C">text[:200] fingerprint removes cross-variant duplicates</text>
+
+  <line x1="619" y1="438" x2="619" y2="458" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+  <!-- Step 5: Reranking (highlighted, always on) -->
+  <rect x="460" y="460" width="318" height="50" fill="#EDE9FE" rx="8" stroke="#7C3AED" stroke-width="2"/>
+  <circle cx="486" cy="485" r="13" fill="#7C3AED"/>
+  <text x="486" y="490" text-anchor="middle" font-size="11" font-weight="700" fill="white">5</text>
+  <text x="627" y="479" text-anchor="middle" font-size="12" font-weight="700" fill="#4C1D95">Cross-encoder Reranking</text>
+  <text x="627" y="495" text-anchor="middle" font-size="10" fill="#6D28D9">ms-marco-MiniLM-L6-v2 · always runs · never opt-in</text>
+  <!-- "always on" badge -->
+  <rect x="688" y="464" width="72" height="16" fill="#7C3AED" rx="8"/>
+  <text x="724" y="476" text-anchor="middle" font-size="8" fill="white" font-weight="700">ALWAYS ON</text>
+
+  <line x1="619" y1="510" x2="619" y2="532" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+  <!-- Right Result -->
+  <rect x="473" y="534" width="292" height="28" fill="#EDE9FE" rx="10" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="619" y="553" text-anchor="middle" font-size="12" font-weight="700" fill="#4C1D95">Top-K Chunks + Citations</text>
+</svg>

@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Environment variables
+.env
+.env.local
+*.env
+
+# Data / indexes (large binary, user-specific)
+**/data/chroma/
+**/chroma_db/
+**/data/bm25_index.pkl
+**/data/retrieval_log.jsonl
+**/data/eval_results.json
+**/data/auto_test_cases.json
+**/data/chunk_tune_results.json
+**/logs/
+
+# Models (huge, downloaded at runtime)
+**/models/
+*.gguf
+*.bin
+*.safetensors
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Claude Code internal
+.claude/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Plans (internal working files)
+**/plans/

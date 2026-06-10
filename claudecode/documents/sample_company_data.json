@@ -1,0 +1,50 @@
+{
+  "company": "TechCorp Industries",
+  "description": "A leading technology company specializing in AI and cloud computing",
+  "departments": [
+    {
+      "name": "Engineering",
+      "head": "Dr. Sarah Chen",
+      "employees": 250,
+      "teams": [
+        "Frontend",
+        "Backend",
+        "DevOps",
+        "Security"
+      ]
+    },
+    {
+      "name": "Research",
+      "head": "Prof. James Wilson",
+      "employees": 80,
+      "focus_areas": [
+        "Natural Language Processing",
+        "Computer Vision",
+        "Reinforcement Learning"
+      ]
+    },
+    {
+      "name": "Operations",
+      "head": "Maria Rodriguez",
+      "employees": 120,
+      "responsibilities": [
+        "Infrastructure",
+        "Customer Support",
+        "HR",
+        "Finance"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "name": "CloudAI Platform",
+      "launch_year": 2022,
+      "revenue": "$50M"
+    },
+    {
+      "name": "SecureData Vault",
+      "launch_year": 2023,
+      "revenue": "$30M"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "question": "What is artificial intelligence?",
+    "ground_truth_chunks": [
+      "Artificial Intelligence (AI) is a branch of computer science that aims to create intelligent machines that can perform tasks that typically require human intelligence."
+    ],
+    "expected_answer": "Artificial Intelligence (AI) is a branch of computer science focused on creating intelligent machines that can perform tasks requiring human intelligence, such as learning, reasoning, and problem-solving."
+  },
+  {
+    "question": "What is climate change?",
+    "ground_truth_chunks": [
+      "Climate change refers to long-term shifts in temperatures and weather patterns. Such shifts can be natural, due to changes in the sun's activity or large volcanic eruptions."
+    ],
+    "expected_answer": "Climate change refers to long-term shifts in temperatures and weather patterns, which can be natural or human-caused."
+  },
+  {
+    "question": "What are the main types of machine learning?",
+    "ground_truth_chunks": [
+      "There are three main types of machine learning: Supervised Learning, Unsupervised Learning, and Reinforcement Learning.",
+      "Supervised Learning: The algorithm is trained on labeled data, where each training example is paired with an output label."
+    ],
+    "expected_answer": "The three main types of machine learning are supervised learning, unsupervised learning, and reinforcement learning."
+  },
+  {
+    "question": "What is deep learning?",
+    "ground_truth_chunks": [
+      "Deep Learning is a subset of machine learning that uses artificial neural networks with multiple layers (hence 'deep') to progressively extract higher-level features from raw input."
+    ],
+    "expected_answer": "Deep learning is a subset of machine learning that uses multi-layered artificial neural networks to extract features from input data."
+  },
+  {
+    "question": "What causes global temperatures to rise?",
+    "ground_truth_chunks": [
+      "Human activities have been the main driver of climate change, primarily due to the burning of fossil fuels like coal, oil, and gas, which produces heat-trapping gases.",
+      "The overwhelming majority of scientists agree that the Earth's climate is warming and that human activity is the primary cause."
+    ],
+    "expected_answer": "Human activities, primarily the burning of fossil fuels producing heat-trapping gases, are the main driver of rising global temperatures."
+  }
+]

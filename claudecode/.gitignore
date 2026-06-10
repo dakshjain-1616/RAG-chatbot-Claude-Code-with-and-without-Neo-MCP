@@ -1,0 +1,55 @@
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.egg
+.Python
+
+# ── Virtual environments ─────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+.env/
+
+# ── Environment secrets ──────────────────────────────────────────────────────
+.env
+.env.local
+*.env
+!.env.example
+
+# ── Vector index & runtime data (re-created by `python ingest.py`) ──────────
+data/chroma/
+data/bm25_index.pkl
+data/retrieval_log.jsonl
+data/eval_results.json
+data/auto_test_cases.json
+data/chunk_tune_results.json
+data/test_cases.json
+
+# ── Downloaded embedding model weights ───────────────────────────────────────
+.cache/
+models/
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# ── Internal Claude Code working files ──────────────────────────────────────
+.claude/
+
+# ── OS & IDE ─────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── Test artefacts ────────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
